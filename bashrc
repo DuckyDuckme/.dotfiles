@@ -28,3 +28,5 @@ PS1='\[\e[1;32m\]$? \u@\h \W \$\[\e[m\] '
 
 # Prepend any path with cd
 shopt -s autocd
+
+export PATH="$HOME/.local/bin:$PATH"
