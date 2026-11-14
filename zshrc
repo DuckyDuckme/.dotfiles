@@ -28,7 +28,10 @@ bindkey -v # to set vim keybindings
 source <(fzf --zsh)
 export FZF_DEFAULT_COMMAND='fd --type f --hidden --exclude .git'
 # to pick files fuzzily and paste them into the command line
-export FZF_CTRL_SHIFT_T_COMMAND="$FZF_DEFAULT_COMMAND"
+export FZF_CTRL_T_COMMAND="$FZF_DEFAULT_COMMAND"
+bindkey -r '^T'                  # free Ctrl+T
+bindkey '^F' fzf-file-widget     # file picker on Ctrl+F instead
+# export FZF_CTRL_SHIFT_T_COMMAND="$FZF_DEFAULT_COMMAND"
 # sets Ctrl-R to fuzzy search through history
 # export FZF_ALT_C_COMMAND="$FZF_DEFAULT_COMMAND"
 
@@ -64,15 +67,5 @@ export _ZO_ECHO=1
 # Make zsh know about hosts already accessed by SSH
 zstyle -e ':completion:*:(ssh|scp|sftp|rsh|rsync):hosts' hosts 'reply=(${=${${(f)"$(cat {/etc/ssh_,~/.ssh/known_}hosts(|2)(N) /dev/null)"}%%[# ]*}//,/ })'
 
-# >>> mamba initialize >>>
-# !! Contents within this block are managed by 'mamba shell init' !!
-export MAMBA_EXE='/usr/bin/mamba';
-export MAMBA_ROOT_PREFIX="$HOME/.local/share/mamba";
-__mamba_setup="$("$MAMBA_EXE" shell hook --shell zsh --root-prefix "$MAMBA_ROOT_PREFIX" 2> /dev/null)"
-if [ $? -eq 0 ]; then
-    eval "$__mamba_setup"
-else
-    alias mamba="$MAMBA_EXE"  # Fallback on help from mamba activate
-fi
-unset __mamba_setup
-# <<< mamba initialize <<<
+# source the things specific to this machine like mamba
+[[ -f ~/.config/shell/local ]] && source ~/.config/shell/local
