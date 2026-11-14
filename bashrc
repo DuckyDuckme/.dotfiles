@@ -13,6 +13,7 @@ if [ -f ~/.config/shell/env ]; then
     . ~/.config/shell/env
 fi
 
+shopt -s histappend # append to history instead of overwriting
 export HISTCONTROL=ignoredups:erasedups
 export HISTIGNORE="pwd:ls:la:ll:cd:.."
 export HISTSIZE=1000000

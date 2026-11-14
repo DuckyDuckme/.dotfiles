@@ -9,7 +9,7 @@
 	gl = log --graph --oneline
     	gr = log --oneline --graph --branches --remotes
 	chg = log --oneline --no-merges
-    	ckb = checkout -b
+        ckb = checkout -b
 	br = branch
 	cs = commit -s
 	ca = commit -a
