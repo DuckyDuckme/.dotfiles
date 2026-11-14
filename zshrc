@@ -25,11 +25,11 @@ unsetopt beep
 bindkey -v # to set vim keybindings
 
 # puts a huge fzf script into zsh
-source <(fzf --zsh)
+command -v fzf >/dev/null && source <(fzf --zsh)
 
 # source two plugins
-source /usr/share/zsh-autosuggestions/zsh-autosuggestions.zsh
-#source /usr/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh   # must be the last line
+[[ -f /usr/share/zsh-autosuggestions/zsh-autosuggestions.zsh ]] &&
+    source /usr/share/zsh-autosuggestions/zsh-autosuggestions.zsh
 
 # The following lines were added by compinstall
 zstyle :compinstall filename "$HOME/.zshrc"
@@ -53,7 +53,7 @@ source "$HOME/.local/share/powerlevel10k/powerlevel10k.zsh-theme"
 [[ ! -f ~/.config/shell/p10k.zsh ]] || source ~/.config/shell/p10k.zsh
 
 # zoxide
-eval "$(zoxide init zsh)"
+command -v zoxide >/dev/null && eval "$(zoxide init zsh)"
 
 # Make zsh know about hosts already accessed by SSH
 zstyle -e ':completion:*:(ssh|scp|sftp|rsh|rsync):hosts' hosts 'reply=(${=${${(f)"$(cat {/etc/ssh_,~/.ssh/known_}hosts(|2)(N) /dev/null)"}%%[# ]*}//,/ })'
