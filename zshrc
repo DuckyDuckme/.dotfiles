@@ -26,14 +26,6 @@ bindkey -v # to set vim keybindings
 
 # puts a huge fzf script into zsh
 source <(fzf --zsh)
-export FZF_DEFAULT_COMMAND='fd --type f --hidden --exclude .git'
-# to pick files fuzzily and paste them into the command line
-export FZF_CTRL_T_COMMAND="$FZF_DEFAULT_COMMAND"
-bindkey -r '^T'                  # free Ctrl+T
-bindkey '^F' fzf-file-widget     # file picker on Ctrl+F instead
-# export FZF_CTRL_SHIFT_T_COMMAND="$FZF_DEFAULT_COMMAND"
-# sets Ctrl-R to fuzzy search through history
-# export FZF_ALT_C_COMMAND="$FZF_DEFAULT_COMMAND"
 
 # source two plugins
 source /usr/share/zsh-autosuggestions/zsh-autosuggestions.zsh
