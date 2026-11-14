@@ -9,16 +9,16 @@ fi
 [[ -f ~/.config/shell/env ]] && source ~/.config/shell/env
 
 HISTFILE=~/.histfile
-HISTSIZE=10000
-SAVEHIST=10000
+HISTSIZE=1000000
+SAVEHIST=1000000
 
 # taken from stack
-setopt HIST_EXPIRE_DUPS_FIRST
-setopt HIST_IGNORE_DUPS
-setopt HIST_IGNORE_SPACE
-setopt HIST_FIND_NO_DUPS
-setopt HIST_SAVE_NO_DUPS
-setopt autocd extendedglob notify hist_ignore_all_dups
+setopt hist_ignore_all_dups   # a repeated command replaces its older copy
+setopt hist_ignore_space      # commands starting with a space aren't saved
+setopt hist_find_no_dups
+setopt hist_save_no_dups
+setopt share_history          # all open terminals share one live history
+setopt autocd extendedglob notify
 
 unsetopt beep
 
@@ -62,7 +62,6 @@ source "$HOME/.local/share/powerlevel10k/powerlevel10k.zsh-theme"
 
 # zoxide
 eval "$(zoxide init zsh)"
-export _ZO_ECHO=1
 
 # Make zsh know about hosts already accessed by SSH
 zstyle -e ':completion:*:(ssh|scp|sftp|rsh|rsync):hosts' hosts 'reply=(${=${${(f)"$(cat {/etc/ssh_,~/.ssh/known_}hosts(|2)(N) /dev/null)"}%%[# ]*}//,/ })'
