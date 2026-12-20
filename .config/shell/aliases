@@ -18,3 +18,8 @@ cpr() {
 mvr() {
   cpr --remove-source-files "$@"
 }
+
+# ln -s, but always store an absolute path to the source
+lnabs() {
+    ln -s "$(realpath -s -- "$1")" "${@:2}"
+}
