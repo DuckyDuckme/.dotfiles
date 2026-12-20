@@ -121,6 +121,10 @@ vim.g.vimtex_compiler_latexmk = {
 -------- end of vimtex config -------
 
 ----------- lsp config --------------
+vim.lsp.config('cython', 
+    cmd = { vim.fn.expand('~/programming/builds/lsp/') }
+}
+
 vim.lsp.config('texlab', {
     -- change this to correct path
     cmd = { vim.fn.expand('~/programming/builds/lsp/texlab/target/release/texlab') },
@@ -154,7 +158,7 @@ end
 
 ----------- treesitter config ----------
 -- tree-sitter languages list
-local langs = { 'rust', 'python', 'lua', 'toml', 'yaml' }
+local langs = { 'rust', 'python', 'lua', 'toml', 'yaml', 'cython' }
 -- guards in case there is an error
 local ts_ok, ts = pcall(require, 'nvim-treesitter')
 if ts_ok then
@@ -168,7 +172,7 @@ if ts_ok then
         pattern = { 'sage', unpack(langs) },
         callback = function() vim.treesitter.start() end,
     })
-    vim.treesitter.language.register('python', 'sage')
+    vim.treesitter.language.register('python', { 'sage', 'cython' })
 end
 ------------ end of treesitter config ---
 
