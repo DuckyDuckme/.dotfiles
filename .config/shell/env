@@ -35,6 +35,3 @@ export _ZO_ECHO=1
 
 # for hermes to use podman
 export HERMES_DOCKER_BINARY=/usr/bin/podman
-
-# my preciousssss
-export MISTRAL_API_KEY=mstrl_s52Onvp9SrIZYPkpwPv5g2BsynCNHol0_4sDPGH
