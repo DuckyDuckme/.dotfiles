@@ -41,7 +41,7 @@ vim.api.nvim_create_autocmd('FileType', {
 
 -- briefly highlight yanked text
 vim.api.nvim_create_autocmd('TextYankPost', {
-    callback = function() vim.hl.on_yank() end,
+    callback = function() vim.hl.hl_op() end,
 })
 
 ---- a little sth from stackoverflow to open the file at last position --
