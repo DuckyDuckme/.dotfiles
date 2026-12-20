@@ -5,9 +5,6 @@ if [[ -r "${XDG_CACHE_HOME:-$HOME/.cache}/p10k-instant-prompt-${(%):-%n}.zsh" ]]
   source "${XDG_CACHE_HOME:-$HOME/.cache}/p10k-instant-prompt-${(%):-%n}.zsh"
 fi
 
-# source the .env file
-[[ -f ~/.config/shell/env ]] && source ~/.config/shell/env
-
 HISTFILE=~/.histfile
 HISTSIZE=1000000
 SAVEHIST=1000000
@@ -47,7 +44,7 @@ zstyle ':completion:*' list-colors ${(s.:.)LS_COLORS}       # colored file compl
 # Only complete .tex files for the `nvim` command
 zstyle ':completion:*:*:nvim:*' file-patterns '*.tex:tex-files' '%p:all-files'
 
-source "$HOME/.local/share/powerlevel10k/powerlevel10k.zsh-theme"
+[[ ! -f ~/.local/share/powerlevel10k/powerlevel10k.zsh-theme ]] || source ~/.local/share/powerlevel10k/powerlevel10k.zsh-theme
 
 # To customize prompt, run `p10k configure` or edit ~/.p10k.zsh.
 [[ ! -f ~/.config/shell/p10k.zsh ]] || source ~/.config/shell/p10k.zsh
