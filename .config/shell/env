@@ -19,9 +19,13 @@ path_prepend() {
     *) PATH="$1:$PATH" ;;
   esac
 }
+# the rust binaries
 path_prepend "$HOME/.cargo/bin"
+# any other binary
 path_prepend "$HOME/.local/bin"
 path_prepend "$HOME/scripts"
+# the npm binaries
+path_prepend "$HOME/.local/share/npm/npm-global/bin"
 unset -f path_prepend
 export PATH
 

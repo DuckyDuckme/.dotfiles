@@ -123,7 +123,7 @@ vim.g.vimtex_compiler_latexmk = {
 ----------- lsp config --------------
 vim.lsp.config('texlab', {
     -- change this to correct path
-    cmd = { vim.fn.expand('~/programming/builds/lsp/texlab/target/release/texlab') },
+    cmd = { vim.fn.expand('~/.local/src/lsp/texlab/target/release/texlab') },
     filetypes = { 'tex', 'plaintex', 'bib' },
     root_markers = { '.latexmkrc', '.git' },
 })

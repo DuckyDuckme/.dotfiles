@@ -33,3 +33,5 @@ augroup END
 
 set background=dark
 silent! colorscheme habamax
+
+set viminfofile=$XDG_STATE_HOME/vim/viminfo
