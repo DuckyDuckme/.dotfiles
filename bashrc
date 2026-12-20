@@ -31,3 +31,5 @@ PS1='\[\e[1;32m\]$? \u@\h \W \$\[\e[m\] '
 shopt -s autocd
 
 export PATH="$HOME/.local/bin:$PATH"
+
+export HISTFILE="${XDG_STATE_HOME}"/bash/history
