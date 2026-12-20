@@ -35,3 +35,9 @@ export _ZO_ECHO=1
 
 # for hermes to use podman
 export HERMES_DOCKER_BINARY=/usr/bin/podman
+
+# env variables that move the build dirs of the installers to .local instead of cluttering my home directory
+export GOPATH="$HOME/.local/share/go"     # replaces ~/go
+export GOBIN="$HOME/.local/bin"           # go binaries go to the same place as everything else
+export CARGO_HOME="$HOME/.local/share/cargo"
+export RUSTUP_HOME="$HOME/.local/share/rustup"
