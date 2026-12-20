@@ -23,3 +23,6 @@ mvr() {
 lnabs() {
     ln -s "$(realpath -s -- "$1")" "${@:2}"
 }
+
+# as recommended by xdg-ninja
+alias adb='HOME="$XDG_DATA_HOME"/android adb'

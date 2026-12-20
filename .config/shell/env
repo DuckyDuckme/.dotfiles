@@ -46,3 +46,20 @@ export GOPATH="$HOME/.local/share/go"     # replaces ~/go
 export GOBIN="$HOME/.local/bin"           # go binaries go to the same place as everything else
 export CARGO_HOME="$HOME/.local/share/cargo"
 export RUSTUP_HOME="$HOME/.local/share/rustup"
+
+# used xdg-ninja for those https://github.com/b3nj5m1n/xdg-ninja
+export CLAUDE_CONFIG_DIR="$XDG_CONFIG_HOME"/claude
+export ANDROID_USER_HOME="$XDG_DATA_HOME"/android
+export CUDA_CACHE_PATH="$XDG_CACHE_HOME"/nv
+export DOTNET_CLI_HOME="$XDG_DATA_HOME"/dotnet
+export GTK2_RC_FILES="$XDG_CONFIG_HOME"/gtk-2.0/gtkrc
+export MAXIMA_USERDIR="$XDG_CONFIG_HOME"/maxima
+export NPM_CONFIG_USERCONFIG="$XDG_CONFIG_HOME"/npm/npmrc
+
+export NPM_CONFIG_INIT_MODULE="$XDG_CONFIG_HOME"/npm/config/npm-init.js
+export NPM_CONFIG_CACHE="$XDG_CACHE_HOME"/npm
+export NPM_CONFIG_TMP="$XDG_RUNTIME_DIR"/npm
+
+# works for python v3.13 or later
+export PYTHON_HISTORY="$XDG_STATE_HOME"/python_history
+export DOT_SAGE="$XDG_CONFIG_HOME"/sage
