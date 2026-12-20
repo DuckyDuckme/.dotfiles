@@ -4,12 +4,17 @@
 [init]
 	defaultBranch = main
 [alias]
-	st = status -sb
-	co = checkout
-	gl = log --graph --oneline
-    	gr = log --oneline --graph --branches --remotes
-	chg = log --oneline --no-merges
+        st = status -sb
+        co = checkout
+        gl = log --graph --oneline
+        gr = log --oneline --graph --branches --remotes
+        chg = log --oneline --no-merges
         ckb = checkout -b
-	br = branch
-	cs = commit -s
-	ca = commit -a
+        br = branch
+        cs = commit -s
+        ca = commit -a
+
+[commit]
+        gpgsign = true
+[tag]
+        gpgSign = true
