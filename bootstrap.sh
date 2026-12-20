@@ -103,6 +103,17 @@ install_config() {
     done
 }
 
+install_gnupg() {
+    local src
+
+    [[ -d "$SOURCE_DIR/.gnupg" ]] || return 0
+    mkdir -p "$HOME/.gnupg" && chmod 700 "$HOME/.gnupg" || return
+
+    for src in "$SOURCE_DIR/.gnupg"/*; do
+        [[ -f "$src" ]] && install_file "$src" "$HOME/.gnupg/${src##*/}"
+    done
+}
+
 parse_args() {
     [[ $# -eq 0 ]] && return
 
@@ -120,6 +131,7 @@ run() {
     parse_args "$@"
     install_home_files
     install_config
+    install_gnupg
 }
 
 run "$@"
