@@ -121,10 +121,6 @@ vim.g.vimtex_compiler_latexmk = {
 -------- end of vimtex config -------
 
 ----------- lsp config --------------
-vim.lsp.config('cython', 
-    cmd = { vim.fn.expand('~/programming/builds/lsp/') }
-}
-
 vim.lsp.config('texlab', {
     -- change this to correct path
     cmd = { vim.fn.expand('~/programming/builds/lsp/texlab/target/release/texlab') },
